@@ -12,6 +12,7 @@ local function run(file, opts)
     local env = _G
     env.QBShared, env.QBConfig = opts.keep and env.QBShared or nil, nil
     env.print = function() end
+    env.Citizen = { Trace = function() end }
     env.GetConvarInt = function(_, d) return d end
     env.LoadResourceFile = function(res, path)
         if res == 'qb-core' then return readFile(path) end
