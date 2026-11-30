@@ -13,7 +13,7 @@ local function try(fn)
 end
 
 local function warn(msg)
-    print(('^3[qb-core-wrapper] %s^7'):format(msg))
+    Citizen.Trace(('^3[qb-core-wrapper] %s^7\n'):format(msg))
 end
 
 -- Pull a QBCore.Shared namespace ('Items', 'Jobs', ...). Prefers the
