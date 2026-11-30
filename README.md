@@ -80,7 +80,7 @@ real qb-core (`client/`, `server/`) are not forwarded; use
 ## Single source of truth
 
 This resource is the only `qb-core` resource that should exist. A separate,
-older copy cloned from `qbcore2/qb-core` may be present on servers (typically in
+older copy cloned from `KoraFiveM/qb-core` may be present on servers (typically in
 a `[compat]` folder next to a copy in `[test]`); it collides on the resource
 name and **must be removed**.
 
