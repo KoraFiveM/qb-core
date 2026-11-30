@@ -1,7 +1,6 @@
-# qb-core (compat wrapper)
+# qb-core (Kora compatibility shim)
 
-A wrapper resource whose only job is to **occupy the resource name `qb-core`**
-so that legacy scripts' `@qb-core/...` file includes resolve.
+Kora compatibility shim for scripts that expect `qb-core`. Its only job is to **occupy the resource name `qb-core`** so that legacy scripts' `@qb-core/...` file includes resolve. It is not the upstream QBCore framework.
 
 It contains no framework logic. The real implementation is `kora_core`; this
 resource forwards to it.
@@ -93,9 +92,9 @@ bash test/run.sh
 
 Plain Lua with mocks; no server needed.
 
-## Install
+## Requirements and installation
 
-Place in `resources/[compat]/` and ensure it **after** `kora_core` (its
+Requires `kora_core`. New Kora resources do not need this shim; the [Kora installer](https://github.com/KoraFiveM/kora-installer) / [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe) installs it only when legacy scripts need it. Manually, place in `resources/[compat]/` and ensure it **after** `kora_core` (its
 `LoadResourceFile` target must already exist) and **before** any legacy consumer:
 
 ```cfg
@@ -108,3 +107,11 @@ The order is required: `qb-core` must be `ensure`d after `kora_core` and before
 any qb script that includes `@qb-core/...`.
 
 Do not run a real qb-core alongside this.
+
+## Credits
+
+The shape of the forwarded shared files follows the public QBCore Framework (qbcore-framework/qb-core, GPL-3.0); no upstream framework logic is included.
+
+## Licence
+
+See [LICENSE](LICENSE).
